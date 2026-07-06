@@ -6,16 +6,50 @@
   // Kategori adları sayfadaki "Kategori" sütunundan veya takım adından eşleştirilir.
   // ============================================================
   const UCRET_TABLOSU = {
-    "GOLDEN LEAGUE":        { "Hakem": 0, "1. Yrd. Hakem": 0, "2. Yrd. Hakem": 0, "4. Hakem": 0, "Gözlemci": 0 },
-    "KADINLAR LİGİ":        { "Hakem": 0, "1. Yrd. Hakem": 0, "2. Yrd. Hakem": 0, "4. Hakem": 0, "Gözlemci": 0 },
-    "2.A.L. PLAY-OFF":      { "Hakem": 0, "1. Yrd. Hakem": 0, "2. Yrd. Hakem": 0, "4. Hakem": 0, "Gözlemci": 0 },
-    "U13 GELİŞİM":          { "Hakem": 0, "Gözlemci": 0 },
-    "U13 İST.ŞAMP.":        { "Hakem": 0, "Gözlemci": 0 },
-    "U13 KIZLAR İST.ŞAMP.": { "Hakem": 0, "Gözlemci": 0 },
-    "TURNUVA":              { "Hakem": 0, "1. Yrd. Hakem": 0, "2. Yrd. Hakem": 0, "4. Hakem": 0, "Gözlemci": 0 },
-    "VARSAYILAN":           { "Hakem": 0, "1. Yrd. Hakem": 0, "2. Yrd. Hakem": 0, "4. Hakem": 0, "Gözlemci": 0 }
+    // ── Amatör Ligler (play-off dahil aynı ücret) ──────────────────
+    "KADINLAR LİGİ": { "Hakem": 1000, "1. Yrd. Hakem": 600, "2. Yrd. Hakem": 600, "4. Hakem": 0, "Gözlemci": 0 },
+    "1.A.L":         { "Hakem": 1000, "1. Yrd. Hakem": 600, "2. Yrd. Hakem": 600, "4. Hakem": 0, "Gözlemci": 0 },
+    "2.A.L":         { "Hakem": 1000, "1. Yrd. Hakem": 600, "2. Yrd. Hakem": 600, "4. Hakem": 0, "Gözlemci": 0 },
+    "S.A.L":         { "Hakem": 1000, "1. Yrd. Hakem": 600, "2. Yrd. Hakem": 600, "4. Hakem": 0, "Gözlemci": 0 },
+    // ── U15–U19 (lig, şamp., play-off aynı ücret) ──────────────────
+    "U19":           { "Hakem": 900, "1. Yrd. Hakem": 550, "2. Yrd. Hakem": 550, "4. Hakem": 0, "Gözlemci": 0 },
+    "U18":           { "Hakem": 900, "1. Yrd. Hakem": 550, "2. Yrd. Hakem": 550, "4. Hakem": 0, "Gözlemci": 0 },
+    "U17":           { "Hakem": 900, "1. Yrd. Hakem": 550, "2. Yrd. Hakem": 550, "4. Hakem": 0, "Gözlemci": 0 },
+    "U16":           { "Hakem": 900, "1. Yrd. Hakem": 550, "2. Yrd. Hakem": 550, "4. Hakem": 0, "Gözlemci": 0 },
+    "U15":           { "Hakem": 900, "1. Yrd. Hakem": 550, "2. Yrd. Hakem": 550, "4. Hakem": 0, "Gözlemci": 0 },
+    // ── U11–U14 (lig, şamp., play-off aynı ücret) ──────────────────
+    "U14":           { "Hakem": 800, "1. Yrd. Hakem": 550, "2. Yrd. Hakem": 550, "4. Hakem": 0, "Gözlemci": 0 },
+    "U13":           { "Hakem": 800, "1. Yrd. Hakem": 550, "2. Yrd. Hakem": 550, "4. Hakem": 0, "Gözlemci": 0 },
+    "U12":           { "Hakem": 800, "1. Yrd. Hakem": 550, "2. Yrd. Hakem": 550, "4. Hakem": 0, "Gözlemci": 0 },
+    "U11":           { "Hakem": 800, "1. Yrd. Hakem": 550, "2. Yrd. Hakem": 550, "4. Hakem": 0, "Gözlemci": 0 },
+    // ── Özel Maç ───────────────────────────────────────────────────
+    "ÖZEL":          { "Hakem": 500, "1. Yrd. Hakem": 350, "2. Yrd. Hakem": 350, "4. Hakem": 0, "Gözlemci": 0, ozel: true },
+    // ── Özel Turnuvalar + Tanımsız kategoriler → özel ücret ────────
+    "GOLDEN LEAGUE": { "Hakem": 500, "1. Yrd. Hakem": 350, "2. Yrd. Hakem": 350, "4. Hakem": 0, "Gözlemci": 0, ozel: true },
+    "TURNUVA":       { "Hakem": 500, "1. Yrd. Hakem": 350, "2. Yrd. Hakem": 350, "4. Hakem": 0, "Gözlemci": 0, ozel: true },
+    "VARSAYILAN":    { "Hakem": 500, "1. Yrd. Hakem": 350, "2. Yrd. Hakem": 350, "4. Hakem": 0, "Gözlemci": 0, ozel: true }
   };
   // ============================================================
+
+  // Kategori eşleştirme kuralları (regex → UCRET_TABLOSU anahtarı)
+  const KATEGORI_REGEX = [
+    [/KADINLAR\s*L[\u0130I]G/i,   'KADINLAR L\u0130G\u0130'],
+    [/\b1[\s.]*A[\s.]*L\b/i,     '1.A.L'],
+    [/\b2[\s.]*A[\s.]*L\b/i,     '2.A.L'],
+    [/\bS[\s.]*A[\s.]*L\b/i,     'S.A.L'],
+    [/\bU19\b/,                  'U19'],
+    [/\bU18\b/,                  'U18'],
+    [/\bU17\b/,                  'U17'],
+    [/\bU16\b/,                  'U16'],
+    [/\bU15\b/,                  'U15'],
+    [/\bU14\b/,                  'U14'],
+    [/\bU13\b/,                  'U13'],
+    [/\bU12\b/,                  'U12'],
+    [/\bU11\b/,                  'U11'],
+    [/GOLDEN\s*LEAGUE/i,         'GOLDEN LEAGUE'],
+    [/TURNUVA/i,                 'TURNUVA'],
+    [/\u00d6ZEL/i,               '\u00d6ZEL'],
+  ];
 
   // MAÇLARIM tablosu: 9 sütun, sütun index → rol adı
   const ROL_MAP = {
@@ -32,18 +66,19 @@
     return el ? el.textContent.trim().toUpperCase() : null;
   }
 
-  // Kategori metnine göre ücret tablosunda eşleşen anahtarı bul
-  function ucretBul(kategoriMetni, rol) {
-    const araMetin = (kategoriMetni || '').toUpperCase().trim();
-    let seciliTablo = UCRET_TABLOSU['VARSAYILAN'];
-    for (const [key, tablo] of Object.entries(UCRET_TABLOSU)) {
-      if (key === 'VARSAYILAN') continue;
-      if (araMetin.includes(key.toUpperCase())) {
-        seciliTablo = tablo;
-        break;
-      }
+  // Kategori metnine göre tablodaki eşleşen anahtar adını döndür
+  function kategoriBul(kategoriMetni) {
+    const araMetin = (kategoriMetni || '').trim();
+    for (const [pattern, key] of KATEGORI_REGEX) {
+      if (pattern.test(araMetin)) return key;
     }
-    return seciliTablo[rol] ?? seciliTablo['Hakem'] ?? 0;
+    return 'VARSAYILAN';
+  }
+
+  // Kategori metnine ve role göre ücret döndür
+  function ucretBul(kategoriMetni, rol) {
+    const tablo = UCRET_TABLOSU[kategoriBul(kategoriMetni)];
+    return tablo[rol] ?? tablo['Hakem'] ?? 0;
   }
 
   // TL formatı: 1500 → "1.500 ₺"
@@ -71,6 +106,7 @@
     let toplamUcret = 0;
     let toplamMac = 0;
     const aylikOzet = {};
+    const ozelKategoriler = {};
 
     macTablolari.forEach(tablo => {
       // Tablonun tarihi: en yakın .panel içindeki .panel-title
@@ -92,6 +128,7 @@
           // Kategori: sütun[3], boşsa sütun[2] (GOLDEN LEAGUE gibi takım adından)
           const kategoriMetni = (cells[3]?.textContent?.trim() || cells[2]?.textContent?.trim() || '');
 
+          const eslKategori = kategoriBul(kategoriMetni);
           const ucret = ucretBul(kategoriMetni, rol);
           toplamMac++;
           toplamUcret += ucret;
@@ -99,6 +136,13 @@
           if (!aylikOzet[ay]) aylikOzet[ay] = { mac: 0, ucret: 0 };
           aylikOzet[ay].mac++;
           aylikOzet[ay].ucret += ucret;
+
+          if (UCRET_TABLOSU[eslKategori].ozel) {
+            const displayKey = eslKategori === 'VARSAYILAN' ? (kategoriMetni || '(boş)') : eslKategori;
+            if (!ozelKategoriler[displayKey]) ozelKategoriler[displayKey] = { mac: 0, ucret: 0 };
+            ozelKategoriler[displayKey].mac++;
+            ozelKategoriler[displayKey].ucret += ucret;
+          }
 
           // Maç satırındaki hücreye ücret rozeti ekle
           if (!cell.querySelector('.ihk-ucret-badge')) {
@@ -121,6 +165,20 @@
       ?.closest('.content-group');
 
     if (!maclarimBaslik) return;
+
+    const ozelSatirlar = Object.entries(ozelKategoriler);
+    const ozelHtml = ozelSatirlar.length > 0 ? `
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid #e2e8f0;">
+          <div style="font-size:10px;color:#94a3b8;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;">Özel Turnuvalar</div>
+          <table style="width:100%;border-collapse:collapse;font-size:11px;">
+            ${ozelSatirlar.map(([k, d]) => `
+            <tr>
+              <td style="padding:4px 12px;color:#92400e;font-weight:500;">${k}</td>
+              <td style="padding:4px 12px;text-align:center;color:#64748b;">${d.mac}</td>
+              <td style="padding:4px 12px;text-align:right;color:#f59e0b;font-weight:600;">${tlFormat(d.ucret)}</td>
+            </tr>`).join('')}
+          </table>
+        </div>` : '';
 
     const aylarHtml = Object.entries(aylikOzet)
       .map(([ay, d]) => `
@@ -157,6 +215,7 @@
           </thead>
           <tbody>${aylarHtml}</tbody>
         </table>
+        ${ozelHtml}
       </div>
     `;
 
