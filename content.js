@@ -53,7 +53,7 @@
 
   // "21 Haziran 2026, Pazar" → "Haziran 2026"
   function ayAl(tarihMetni) {
-    const m = tarihMetni.match(/\d+\s+(\w+\s+\d{4})/);
+    const m = tarihMetni.match(/\d+\s+(\S+\s+\d{4})/);
     return m ? m[1] : tarihMetni;
   }
 
@@ -133,18 +133,18 @@
     const ozetEl = document.createElement('div');
     ozetEl.className = 'ihk-ozet-panel panel panel-flat';
     ozetEl.innerHTML = `
-      <div class="panel-heading" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);padding:12px 18px;">
-        <h5 class="panel-title" style="color:#fff;margin:0;font-size:14px;font-weight:600;">₺ Haftalık Ücret Özeti</h5>
+      <div class="panel-heading" style="background:#cbd5e1;padding:9px 16px;border-bottom:1px solid #94a3b8;border-left:3px solid #1e293b;">
+        <h5 class="panel-title" style="color:#1e293b;margin:0;font-size:12px;font-weight:600;letter-spacing:0.4px;text-transform:uppercase;">Maç Özeti</h5>
       </div>
-      <div class="panel-body" style="padding:16px;">
-        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
-          <div style="background:#dbeafe;border-radius:10px;padding:12px 24px;text-align:center;flex:1;min-width:90px;">
-            <div style="font-size:26px;font-weight:bold;color:#1d4ed8;">${toplamMac}</div>
-            <div style="font-size:11px;color:#64748b;margin-top:2px;">Toplam Maç</div>
+      <div class="panel-body" style="padding:14px 16px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <div style="background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px 16px;text-align:center;flex:1;min-width:80px;">
+            <div style="font-size:20px;font-weight:700;color:#1d4ed8;line-height:1.2;">${toplamMac}</div>
+            <div style="font-size:10px;color:#64748b;margin-top:2px;">Toplam Maç</div>
           </div>
-          <div style="background:#dcfce7;border-radius:10px;padding:12px 24px;text-align:center;flex:1;min-width:110px;">
-            <div style="font-size:26px;font-weight:bold;color:#16a34a;">${tlFormat(toplamUcret)}</div>
-            <div style="font-size:11px;color:#64748b;margin-top:2px;">Haftalık Kazanç</div>
+          <div style="background:#d1fae5;border:1px solid #6ee7b7;border-radius:8px;padding:8px 16px;text-align:center;flex:1;min-width:100px;">
+            <div style="font-size:20px;font-weight:700;color:#059669;line-height:1.2;">${tlFormat(toplamUcret)}</div>
+            <div style="font-size:10px;color:#64748b;margin-top:2px;">Toplam Kazanç</div>
           </div>
         </div>
         <table style="width:100%;border-collapse:collapse;font-size:12px;">
