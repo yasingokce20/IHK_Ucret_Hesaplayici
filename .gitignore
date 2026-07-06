@@ -1,0 +1,25 @@
+# Sistem dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / Editör
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Node (ileride kullanılırsa)
+node_modules/
+npm-debug.log*
+
+# Build çıktıları
+dist/
+build/
+*.zip
+*.crx
+*.xpi
+
+# Geçici dosyalar
+*.tmp
+*.log

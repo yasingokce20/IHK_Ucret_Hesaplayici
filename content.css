@@ -1,0 +1,39 @@
+/* IHK Ücret Hesaplayıcı - Stil Dosyası */
+
+.ihk-ucret-badge {
+  display: inline-block;
+  background-color: #2563eb;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+.ihk-ucret-toplam {
+  background-color: #16a34a;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 8px;
+  margin: 8px 4px;
+  display: inline-block;
+}
+
+.ihk-ucret-panel {
+  border: 2px solid #2563eb;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 10px 0;
+  background-color: #eff6ff;
+  font-family: Arial, sans-serif;
+}
+
+.ihk-ucret-panel h3 {
+  margin: 0 0 8px 0;
+  color: #1d4ed8;
+  font-size: 14px;
+}
